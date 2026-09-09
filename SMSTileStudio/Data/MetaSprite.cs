@@ -206,9 +206,18 @@ namespace SMSTileStudio.Data
         public byte[] GetAllTilesetData(Compressor compressor, int minimumTileCount)
         {
             List<byte> bytes = new List<byte>();
-            foreach (var frame in Frames)
-                if (frame.Tileset != null)
-                    bytes.AddRange(frame.Tileset.GetTilesetData(null, minimumTileCount));
+            if (MetaSpriteType == MetaSpriteType.Streamed)
+            {
+                foreach (var frame in Frames)
+                    if (frame.Tileset != null)
+                        bytes.AddRange(frame.Tileset.GetTilesetData(null, minimumTileCount));
+            } 
+            else
+            {
+                // If there is at least one frame, get the tileset data
+                if (Frames.Any())
+                    bytes.AddRange(Frames[0].Tileset.GetTilesetData(null, minimumTileCount));
+            }
 
             return compressor == null ? bytes.ToArray() : compressor.CompressTiles(bytes.ToArray(), bytes.Count / 32, false).ToArray();
         }

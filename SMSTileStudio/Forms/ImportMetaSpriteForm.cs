@@ -203,7 +203,7 @@ namespace SMSTileStudio.Forms
                 _pixelTiles = _originalPixelTiles.DeepClone();
                 _tilemap.Columns = _image.Width / 8;
                 _tilemap.Rows = _image.Height / 8;
-                _tilemap.Tiles = data.Item2; // BitmapUtility.GetTilesFromImage(_originalPixelTiles, _image, 0, FlipType.None);
+                _tilemap.Tiles = BitmapUtility.GetTilesFromImage(_originalPixelTiles, _image, 0, FlipType.None);
                 SetPalettes();
                 UpdateImage();
             }

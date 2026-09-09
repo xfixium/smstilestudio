@@ -258,7 +258,7 @@ namespace SMSTileStudio.Forms
                 var data = BitmapUtility.GetPixelTiles(_image, _importColors[0], chkAllowDuplicates.Checked, chkIgnoreEmpty.Checked, _flipType);
                 _tilemap.Columns = _image.Width / 8;
                 _tilemap.Rows = _image.Height / 8;
-                _tilemap.Tiles = data.Item2; // BitmapUtility.GetTilesFromImage(pixelTiles, _image, 0, _flipType);
+                _tilemap.Tiles = BitmapUtility.GetTilesFromImage(data.Item1, _image, 0, _flipType);
                 pnlImage.SetTiles(_tilemap.Tiles, _tilemap.Columns, _tilemap.Rows);
                 pnlTileset.SetPixelTiles(data.Item1);
                 SetPalettes();
