@@ -26,6 +26,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
 
 namespace SMSTileStudio.Controls
 {
@@ -161,6 +162,7 @@ namespace SMSTileStudio.Controls
         public bool InvertGridColor { get { return _invertGridColor; } set { _invertGridColor = value; UpdateBackBuffer(); } }
         public int HighlightCount { get; private set; } = 0;
         public byte TypeValue { get; set; } = 0;
+        public int OverrideValue { get; set; } = 0;
         public Size AreaGridSize { get { return _areaGridSize; } set { _areaGridSize = value; UpdateBackBuffer(); } }
         public Size BlockSize { get; set; } = new Size(16, 16);
         public byte BlockValue { get; set; } = 0;
@@ -236,9 +238,7 @@ namespace SMSTileStudio.Controls
             DrawAreaGrid(gfx, origin);
             DrawHighlights(gfx, origin);
             DrawSelection(gfx, origin);
-            //DrawEntities(gfx, origin);
             DrawBrush(gfx, origin);
-            //DrawMetatiles(gfx, origin);
             DrawTileGrid(gfx, origin);
         }
 
@@ -300,7 +300,7 @@ namespace SMSTileStudio.Controls
                 case TileEditType.Priority: _tiles[index].Priority = !_tiles[index].Priority; break;
                 case TileEditType.PaletteIndex: _tiles[index].UseBGPalette = !_tiles[index].UseBGPalette; break;
                 case TileEditType.Bits: _tiles[index].Bits = TypeValue; break;
-                //case TileEditType.Metatiles: if (_metatiles != null) { _metatiles[index]. = BlockValue; BlockChanged?.Invoke(); } break;
+                case TileEditType.TileOverride: PaintBrushOverride(col, row); break;
                 case TileEditType.TileGrid: 
                     if (_tileGrid != null && _tileGrid.Tiles != null) 
                     { 
@@ -373,6 +373,7 @@ namespace SMSTileStudio.Controls
                     break;
 
                 case TileEditType.TileID:
+                case TileEditType.TileOverride:
                     if (x == _brushOrigin.X && y == _brushOrigin.Y)
                         return;
 
@@ -500,10 +501,11 @@ namespace SMSTileStudio.Controls
         /// </summary>
         private void DrawBrush(Graphics gfx, Point origin)
         {
-            if (EditMode != TileEditType.TileID || _brush == null || _brushBitmap == null)
+            if (_brush == null || _brushBitmap == null)
                 return;
 
-            gfx.DrawImage(_brushBitmap, new Point(_brushOrigin.X + origin.X, _brushOrigin.Y + origin.Y));
+            if (EditMode == TileEditType.TileID || EditMode == TileEditType.TileOverride)
+                gfx.DrawImage(_brushBitmap, new Point(_brushOrigin.X + origin.X, _brushOrigin.Y + origin.Y));
         }
 
         /// <summary>
@@ -538,6 +540,7 @@ namespace SMSTileStudio.Controls
                             case TileEditType.Priority: value = _tiles[index].Priority ? "P" : ""; break;
                             case TileEditType.PaletteIndex: value = _tiles[index].UseBGPalette ? "BG" : "SPR"; break;
                             case TileEditType.Bits: value = _tiles[index].Bits.ToString(); break;
+                            case TileEditType.TileOverride: value = _tiles[index].TileOverride == null ? "" : _tiles[index].TileOverride.TileID.ToString(); break;
                             default:
                                 value = ShowIndexes ? index.ToString() : (_tiles[index].TileID + (_useOffset ? 0 : Offset)).ToString();
                             break;
@@ -794,7 +797,19 @@ namespace SMSTileStudio.Controls
             if (_selection == Rectangle.Empty)
                 return;
 
-            _brush = SelectionToTilemap();
+            _brush = SelectionToTilemap(false, 0);
+            _brushBitmap = BitmapUtility.GetTileImage(tileset, _brush, bgPalette, sprPalette);
+        }
+
+        /// <summary>
+        /// Creates a brush from a selection
+        /// </summary>
+        public void CreateBrushOverride(Tileset tileset, Palette bgPalette, Palette sprPalette, int offset)
+        {
+            if (_selection == Rectangle.Empty)
+                return;
+
+            _brush = SelectionToTilemap(true, offset);
             _brushBitmap = BitmapUtility.GetTileImage(tileset, _brush, bgPalette, sprPalette);
         }
 
@@ -825,10 +840,44 @@ namespace SMSTileStudio.Controls
         }
 
         /// <summary>
+        /// Paints override brush to tilemap
+        /// </summary>
+        public void PaintBrushOverride(int x, int y)
+        {
+            if (_brush == null || _brush.Tiles.Count <= 0)
+            {
+                int target = (y * _columns) + x;
+                var tile = _tiles[target].DeepClone();
+                tile.TileID = OverrideValue;
+                _tiles[target].TileOverride = tile;
+            }
+            else
+            {
+                var offset = (y * _columns) + x;
+                var index = 0;
+                for (int row = 0; row < _brush.Rows; row++)
+                {
+                    for (int col = 0; col < _brush.Columns; col++)
+                    {
+                        int target = (row * _columns) + col;
+                        if (target + offset < _tiles.Count && index < _brush.Tiles.Count)
+                        {
+                            // Get brush, set tile override
+                            _tiles[target + offset].TileOverride = _brush.Tiles[index].TileOverride.DeepClone();
+                        }
+                        index++;
+                    }
+                }
+            }
+            TileChanged?.Invoke();
+            UpdateBackBuffer();
+        }
+
+        /// <summary>
         /// Creates a tilemap from selection
         /// </summary>
         /// <returns></returns>
-        public Tilemap SelectionToTilemap()
+        public Tilemap SelectionToTilemap(bool useOverrides, int tileOffset)
         {
             if (_selection == Rectangle.Empty || EditMode != TileEditType.Selection)
                 return null;
@@ -841,7 +890,17 @@ namespace SMSTileStudio.Controls
             {
                 for (int col = 0; col < tilemap.Columns; col++)
                 {
-                    tilemap.Tiles.Add(_tiles[((row * _columns) + offset) + col].DeepClone());
+                    var tile = _tiles[((row * _columns) + offset) + col].DeepClone();
+                    if (useOverrides)
+                    {
+                        tile.TileOverride = tile.DeepClone();
+                        tile.TileOverride.TileID = tile.TileID + tileOffset;
+                        tilemap.Tiles.Add(tile);
+                    }
+                    else
+                    {
+                        tilemap.Tiles.Add(tile);
+                    }
                 }
             }
             return tilemap;
@@ -1032,7 +1091,7 @@ namespace SMSTileStudio.Controls
             if (_selection == Rectangle.Empty || EditMode != TileEditType.Selection)
                 return;
 
-            var copy = SelectionToTilemap();
+            var copy = SelectionToTilemap(false, 0);
             var offset = ((_selection.Y / SnapSize.Height) * _columns) + (_selection.X / SnapSize.Width);
             var cols = _selection.Width / SnapSize.Width;
             var rows = _selection.Height / SnapSize.Height;
@@ -1059,7 +1118,7 @@ namespace SMSTileStudio.Controls
             if (_selection == Rectangle.Empty || EditMode != TileEditType.Selection)
                 return;
 
-            var copy = SelectionToTilemap();
+            var copy = SelectionToTilemap(false, 0);
             var offset = ((_selection.Y / SnapSize.Height) * _columns) + (_selection.X / SnapSize.Width);
             var cols = _selection.Width / SnapSize.Width;
             var rows = _selection.Height / SnapSize.Height;
@@ -1080,6 +1139,26 @@ namespace SMSTileStudio.Controls
 
                     // Always toggle the vertical flip flag
                     _tiles[target].FlipY = !_tiles[target].FlipY;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Clears tile override for the current selection
+        /// </summary>
+        public void ClearTileOverrideForSelection()
+        {
+            if (_selection == Rectangle.Empty || EditMode != TileEditType.Selection)
+                return;
+
+            var offset = ((_selection.Y / SnapSize.Height) * _columns) + (_selection.X / SnapSize.Width);
+            var cols = _selection.Width / SnapSize.Width;
+            var rows = _selection.Height / SnapSize.Height;
+            for (int row = 0; row < rows; row++)
+            {
+                for (int col = 0; col < cols; col++)
+                {
+                    _tiles[((row * _columns) + offset) + col].TileOverride = null;
                 }
             }
         }

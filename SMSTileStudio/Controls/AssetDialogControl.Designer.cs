@@ -33,12 +33,12 @@
             this.lblInfo = new System.Windows.Forms.Label();
             this.grpDialogList = new System.Windows.Forms.GroupBox();
             this.tpnlDialogs = new System.Windows.Forms.TableLayoutPanel();
-            this.lstDialogs = new SMSTileStudio.Controls.ListBoxControl();
             this.btnExport = new System.Windows.Forms.Button();
-            this.btnImport = new System.Windows.Forms.Button();
-            this.btnRemove = new System.Windows.Forms.Button();
-            this.btnDuplicate = new System.Windows.Forms.Button();
+            this.lstDialogs = new SMSTileStudio.Controls.ListBoxControl();
             this.btnNew = new System.Windows.Forms.Button();
+            this.btnImport = new System.Windows.Forms.Button();
+            this.btnDuplicate = new System.Windows.Forms.Button();
+            this.btnRemove = new System.Windows.Forms.Button();
             this.pnlDialogEdit = new System.Windows.Forms.Panel();
             this.tabMain = new System.Windows.Forms.TabControl();
             this.tabDialogEdit = new System.Windows.Forms.TabPage();
@@ -158,6 +158,19 @@
             this.tpnlDialogs.Size = new System.Drawing.Size(172, 448);
             this.tpnlDialogs.TabIndex = 2;
             // 
+            // btnExport
+            // 
+            this.tpnlDialogs.SetColumnSpan(this.btnExport, 2);
+            this.btnExport.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnExport.Location = new System.Drawing.Point(2, 96);
+            this.btnExport.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.btnExport.Name = "btnExport";
+            this.btnExport.Size = new System.Drawing.Size(168, 24);
+            this.btnExport.TabIndex = 4;
+            this.btnExport.Text = "Export Options";
+            this.btnExport.UseVisualStyleBackColor = true;
+            this.btnExport.Click += new System.EventHandler(this.btnDialog_Click);
+            // 
             // lstDialogs
             // 
             this.tpnlDialogs.SetColumnSpan(this.lstDialogs, 2);
@@ -176,18 +189,18 @@
             this.lstDialogs.TextOffsetY = 0;
             this.lstDialogs.SelectedIndexChanged += new System.EventHandler(this.lstDialogs_SelectedIndexChanged);
             // 
-            // btnExport
+            // btnNew
             // 
-            this.tpnlDialogs.SetColumnSpan(this.btnExport, 2);
-            this.btnExport.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btnExport.Location = new System.Drawing.Point(2, 96);
-            this.btnExport.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.btnExport.Name = "btnExport";
-            this.btnExport.Size = new System.Drawing.Size(168, 24);
-            this.btnExport.TabIndex = 4;
-            this.btnExport.Text = "Export Options";
-            this.btnExport.UseVisualStyleBackColor = true;
-            this.btnExport.Click += new System.EventHandler(this.btnDialog_Click);
+            this.tpnlDialogs.SetColumnSpan(this.btnNew, 2);
+            this.btnNew.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnNew.Location = new System.Drawing.Point(2, 0);
+            this.btnNew.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.btnNew.Name = "btnNew";
+            this.btnNew.Size = new System.Drawing.Size(168, 24);
+            this.btnNew.TabIndex = 0;
+            this.btnNew.Text = "New Dialog";
+            this.btnNew.UseVisualStyleBackColor = true;
+            this.btnNew.Click += new System.EventHandler(this.btnDialog_Click);
             // 
             // btnImport
             // 
@@ -202,19 +215,6 @@
             this.btnImport.UseVisualStyleBackColor = true;
             this.btnImport.Click += new System.EventHandler(this.btnDialog_Click);
             // 
-            // btnRemove
-            // 
-            this.tpnlDialogs.SetColumnSpan(this.btnRemove, 2);
-            this.btnRemove.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btnRemove.Location = new System.Drawing.Point(2, 48);
-            this.btnRemove.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.btnRemove.Name = "btnRemove";
-            this.btnRemove.Size = new System.Drawing.Size(168, 24);
-            this.btnRemove.TabIndex = 2;
-            this.btnRemove.Text = "Remove Dialog";
-            this.btnRemove.UseVisualStyleBackColor = true;
-            this.btnRemove.Click += new System.EventHandler(this.btnDialog_Click);
-            // 
             // btnDuplicate
             // 
             this.tpnlDialogs.SetColumnSpan(this.btnDuplicate, 2);
@@ -228,18 +228,18 @@
             this.btnDuplicate.UseVisualStyleBackColor = true;
             this.btnDuplicate.Click += new System.EventHandler(this.btnDialog_Click);
             // 
-            // btnNew
+            // btnRemove
             // 
-            this.tpnlDialogs.SetColumnSpan(this.btnNew, 2);
-            this.btnNew.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btnNew.Location = new System.Drawing.Point(2, 0);
-            this.btnNew.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.btnNew.Name = "btnNew";
-            this.btnNew.Size = new System.Drawing.Size(168, 24);
-            this.btnNew.TabIndex = 0;
-            this.btnNew.Text = "New Dialog";
-            this.btnNew.UseVisualStyleBackColor = true;
-            this.btnNew.Click += new System.EventHandler(this.btnDialog_Click);
+            this.tpnlDialogs.SetColumnSpan(this.btnRemove, 2);
+            this.btnRemove.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnRemove.Location = new System.Drawing.Point(2, 48);
+            this.btnRemove.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.btnRemove.Name = "btnRemove";
+            this.btnRemove.Size = new System.Drawing.Size(168, 24);
+            this.btnRemove.TabIndex = 2;
+            this.btnRemove.Text = "Remove Dialog";
+            this.btnRemove.UseVisualStyleBackColor = true;
+            this.btnRemove.Click += new System.EventHandler(this.btnDialog_Click);
             // 
             // pnlDialogEdit
             // 

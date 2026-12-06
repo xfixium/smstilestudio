@@ -42,6 +42,8 @@ namespace SMSTileStudio.Controls
         /// </summary>
         private int _antOffset = 0;
         private Timer _antsTimer = new Timer();
+        private Timer _scrollTimer = new Timer();
+        private Point _scrollCapture = Point.Empty;
         private Rectangle _selection = Rectangle.Empty;
         private Point _selectOrigin = Point.Empty;
         private Point _offset = Point.Empty;
@@ -64,6 +66,9 @@ namespace SMSTileStudio.Controls
             _antsTimer.Interval = 100;
             _antsTimer.Tick += new EventHandler(Timer_Tick);
             _antsTimer.Start();
+
+            _scrollTimer.Interval = 1;
+            _scrollTimer.Tick += new EventHandler(scrollTimer_Tick);
         }
 
         /// <summary>
@@ -127,6 +132,7 @@ namespace SMSTileStudio.Controls
 
             _selectOrigin = new Point(x, y); 
             _selection = new Rectangle(new Point(x, y), new Size(SnapSize.Width, _spriteModeType == SpriteModeType.Normal ? SnapSize.Height : 16));
+            _scrollTimer.Start();
             UpdateBackBuffer();
         }
 
@@ -170,7 +176,47 @@ namespace SMSTileStudio.Controls
         protected override void OnMouseUp(MouseEventArgs e)
         {
             base.OnMouseUp(e);
+            _scrollTimer.Stop();
             SelectionChanged?.Invoke();
+        }
+
+        /// <summary>
+        /// On scroll
+        /// </summary>
+        protected override void OnScroll(ScrollEventArgs e)
+        {
+            base.OnScroll(e);
+
+            // Update scroll capture
+            _scrollCapture = new Point(-AutoScrollPosition.X, -AutoScrollPosition.Y);
+        }
+
+        /// <summary>
+        /// Scroll timer tick
+        /// </summary>
+        private void scrollTimer_Tick(object sender, EventArgs e)
+        {
+            // If the left mouse button is not being pressed, return
+            if (Control.MouseButtons != MouseButtons.Left)
+                return;
+
+            // Get the mouse position, set scroll speed
+            Point p = PointToClient(Cursor.Position);
+            int speed = 6 * ImageScale;
+
+            // If the selection hits the edge of the client area, increment scroll
+            if (p.X > ClientSize.Width)
+                _scrollCapture = new Point(_scrollCapture.X + speed, _scrollCapture.Y);
+            if (p.X < 0)
+                _scrollCapture = new Point(_scrollCapture.X - speed, _scrollCapture.Y);
+            if (p.Y > ClientSize.Height)
+                _scrollCapture = new Point(_scrollCapture.X, _scrollCapture.Y + speed);
+            if (p.Y < 0)
+                _scrollCapture = new Point(_scrollCapture.X, _scrollCapture.Y - speed);
+
+            // Set autoscroll position, update rendering
+            AutoScrollPosition = _scrollCapture;
+            OnMouseMove(new MouseEventArgs(MouseButtons.Left, 1, p.X, p.Y, 0));
         }
 
         /// <summary>

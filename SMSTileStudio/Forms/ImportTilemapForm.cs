@@ -104,7 +104,15 @@ namespace SMSTileStudio.Forms
                 return;
 
             if (button == btnSetAllBGPalette || button == btnSetAllSPRPalette)
+            {
                 pnlTileset.SetPaletteAll(button == btnSetAllBGPalette);
+                UpdateImage();
+            } 
+            else if (button == btnAutoPalette)
+            {
+                pnlTileset.AutoPalette();
+                UpdateImage();
+            }
         }
 
         /// <summary>

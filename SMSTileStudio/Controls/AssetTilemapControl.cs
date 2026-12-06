@@ -354,6 +354,11 @@ namespace SMSTileStudio.Controls
             {
                 pnlTilemapEdit.CreateBrush(_tilemap.Tileset, bgPalette, sprPalette);
             }
+            // Create brush from selection
+            else if (HasTilesetData && menuItem == mnuCreateOverrides)
+            {
+                pnlTilemapEdit.CreateBrushOverride(_tilemap.Tileset, bgPalette, sprPalette, _tilemap.Offset);
+            }
             // Clear brush
             else if (HasTilesetData && menuItem == mnuClearBrush)
             {
@@ -370,6 +375,50 @@ namespace SMSTileStudio.Controls
                     return;
 
                 pnlTilemapEdit.SetTileIdForSelection(_tileID);
+                _tilemap.Tiles = pnlTilemapEdit.Tiles.DeepClone();
+                UpdateTilemap();
+                UpdateImages(false);
+            }
+            // Set horizontal mirror of selected tiles
+            else if (HasTilesetData && menuItem == mnuMirrorX)
+            {
+                if (pnlTilemapEdit.Tiles == null || pnlTilemapEdit.Tiles.Count <= 0)
+                    return;
+
+                pnlTilemapEdit.MirrorXForSelection(false);
+                _tilemap.Tiles = pnlTilemapEdit.Tiles.DeepClone();
+                UpdateTilemap();
+                UpdateImages(false);
+            }
+            // Set vertical mirror of selected tiles
+            else if (HasTilesetData && menuItem == mnuMirrorY)
+            {
+                if (pnlTilemapEdit.Tiles == null || pnlTilemapEdit.Tiles.Count <= 0)
+                    return;
+
+                pnlTilemapEdit.MirrorYForSelection(false);
+                _tilemap.Tiles = pnlTilemapEdit.Tiles.DeepClone();
+                UpdateTilemap();
+                UpdateImages(false);
+            }
+            // Set horizontal flip of selected tiles
+            else if (HasTilesetData && menuItem == mnuFlipX)
+            {
+                if (pnlTilemapEdit.Tiles == null || pnlTilemapEdit.Tiles.Count <= 0)
+                    return;
+
+                pnlTilemapEdit.MirrorXForSelection(true);
+                _tilemap.Tiles = pnlTilemapEdit.Tiles.DeepClone();
+                UpdateTilemap();
+                UpdateImages(false);
+            }
+            // Set vertical flip of selected tiles
+            else if (HasTilesetData && menuItem == mnuFlipY)
+            {
+                if (pnlTilemapEdit.Tiles == null || pnlTilemapEdit.Tiles.Count <= 0)
+                    return;
+
+                pnlTilemapEdit.MirrorYForSelection(true);
                 _tilemap.Tiles = pnlTilemapEdit.Tiles.DeepClone();
                 UpdateTilemap();
                 UpdateImages(false);
@@ -419,53 +468,17 @@ namespace SMSTileStudio.Controls
             // Set tile type of selected tiles
             else if (HasTilesetData && menuItem == mnuSetTileType)
             {
-                if (pnlTilemapEdit.Tiles == null || pnlTilemapEdit.Tiles.Count <= 0)
+                if (pnlTilemapEdit.Tiles == null || pnlTilemapEdit.Tiles.Count <= 0 || nudTileType.Value > 7)
                     return;
 
                 pnlTilemapEdit.SetTileTypeForSelection((byte)nudTileType.Value);
                 _tilemap.Tiles = pnlTilemapEdit.Tiles.DeepClone();
                 UpdateTilemap();
             }
-            // Set horizontal mirror of selected tiles
-            else if (HasTilesetData && menuItem == mnuMirrorX)
+            // Clear selected tile overrides
+            else if (HasTilesetData && menuItem == mnuClearOverrides)
             {
-                if (pnlTilemapEdit.Tiles == null || pnlTilemapEdit.Tiles.Count <= 0)
-                    return;
-
-                pnlTilemapEdit.MirrorXForSelection(false);
-                _tilemap.Tiles = pnlTilemapEdit.Tiles.DeepClone();
-                UpdateTilemap();
-                UpdateImages(false);
-            }
-            // Set vertical mirror of selected tiles
-            else if (HasTilesetData && menuItem == mnuMirrorY)
-            {
-                if (pnlTilemapEdit.Tiles == null || pnlTilemapEdit.Tiles.Count <= 0)
-                    return;
-
-                pnlTilemapEdit.MirrorYForSelection(false);
-                _tilemap.Tiles = pnlTilemapEdit.Tiles.DeepClone();
-                UpdateTilemap();
-                UpdateImages(false);
-            }
-            // Set horizontal flip of selected tiles
-            else if (HasTilesetData && menuItem == mnuFlipX)
-            {
-                if (pnlTilemapEdit.Tiles == null || pnlTilemapEdit.Tiles.Count <= 0)
-                    return;
-
-                pnlTilemapEdit.MirrorXForSelection(true);
-                _tilemap.Tiles = pnlTilemapEdit.Tiles.DeepClone();
-                UpdateTilemap();
-                UpdateImages(false);
-            }
-            // Set vertical flip of selected tiles
-            else if (HasTilesetData && menuItem == mnuFlipY)
-            {
-                if (pnlTilemapEdit.Tiles == null || pnlTilemapEdit.Tiles.Count <= 0)
-                    return;
-
-                pnlTilemapEdit.MirrorYForSelection(true);
+                pnlTilemapEdit.ClearTileOverrideForSelection();
                 _tilemap.Tiles = pnlTilemapEdit.Tiles.DeepClone();
                 UpdateTilemap();
                 UpdateImages(false);
@@ -473,7 +486,7 @@ namespace SMSTileStudio.Controls
             // Create tilemap from selection
             else if (HasTilesetData && menuItem == mnuTilemapFromSelection)
             {
-                Tilemap subMap = pnlTilemapEdit.SelectionToTilemap();
+                Tilemap subMap = pnlTilemapEdit.SelectionToTilemap(false, 0);
                 if (subMap == null)
                     return;
 
@@ -493,7 +506,7 @@ namespace SMSTileStudio.Controls
             // Copy selection to existing tilemap
             else if (HasTilesetData && menuItem == mnuSelectionToTilemap)
             {
-                Tilemap subMap = pnlTilemapEdit.SelectionToTilemap();
+                Tilemap subMap = pnlTilemapEdit.SelectionToTilemap(false, 0);
                 if (subMap == null)
                     return;
 
@@ -519,7 +532,7 @@ namespace SMSTileStudio.Controls
             // Crop tilemap from selection
             else if (HasTilesetData && menuItem == mnuCropTilemap)
             {
-                Tilemap subMap = pnlTilemapEdit.SelectionToTilemap();
+                Tilemap subMap = pnlTilemapEdit.SelectionToTilemap(false, 0);
                 if (subMap == null)
                     return;
 
@@ -532,7 +545,7 @@ namespace SMSTileStudio.Controls
             // Export tilemap selection to binary file
             else if (HasData && menuItem == mnuExportSelectionToBinary)
             {
-                var tilemap = pnlTilemapEdit.SelectionToTilemap();
+                var tilemap = pnlTilemapEdit.SelectionToTilemap(false, 0);
                 if (tilemap == null || tilemap.Tiles.Count <= 0)
                 {
                     MessageBox.Show("No selection has been made. Please select a range of tiles to export.");
@@ -722,6 +735,10 @@ namespace SMSTileStudio.Controls
                 _tilemap.Tileset.Pixels = pnlTilesetEdit.Pixels.DeepClone();
                 UpdateTilemap();
                 UpdateImages();
+                nudTilesetExportStart.Value = 0;
+                nudTilesetExportEnd.Maximum = _tilemap == null || _tilemap.Tileset == null ? 511 : _tilemap.Tileset.TileCount;
+                nudTilesetExportEnd.Value = nudTilesetExportEnd.Maximum;
+                nudTilesetExportStart.Maximum = nudTilesetExportEnd.Maximum;
                 pnlSelectedTile.Clear();
             }
             // Remove tiles by range
@@ -736,7 +753,12 @@ namespace SMSTileStudio.Controls
 
                 UpdateTilemap();
                 UpdateImages();
+                nudTilesetExportStart.Value = 0;
+                nudTilesetExportEnd.Maximum = _tilemap == null || _tilemap.Tileset == null ? 511 : _tilemap.Tileset.TileCount;
+                nudTilesetExportEnd.Value = nudTilesetExportEnd.Maximum;
+                nudTilesetExportStart.Maximum = nudTilesetExportEnd.Maximum;
                 pnlSelectedTile.Clear();
+
             }
             // Copies the tilemap's entire tileset
             else if (HasTilesetData && menuItem == mnuCopyTileset)
@@ -1204,10 +1226,17 @@ namespace SMSTileStudio.Controls
                 _tilemap.Resize((int)nudColumns.Value, (int)nudRows.Value);
             else if (nud == nudTileType)
             {
-                pnlTilemapEdit.TypeValue = (byte)nudTileType.Value;
-                pnlTilesetEdit.TypeValue =(byte)nudTileType.Value;
-                pnlMetaTilesEdit.TypeValue =(byte)nudTileType.Value;
-                pnlTilesetEdit.ClearSelection();
+                if (rbTilemapOverride.Checked == true)
+                {
+                    pnlTilemapEdit.OverrideValue = (int)nudTileType.Value;
+                }
+                else
+                {
+                    pnlTilemapEdit.TypeValue = (byte)nudTileType.Value;
+                    pnlTilesetEdit.TypeValue = (byte)nudTileType.Value;
+                    pnlMetaTilesEdit.TypeValue = (byte)nudTileType.Value;
+                    pnlTilesetEdit.ClearSelection();
+                }
             }
             //else if (nud == nudEntityId && lstEntities.SelectedItem != null)
             //    (lstEntities.SelectedItem as Entity).Id = (byte)nudEntityId.Value;
@@ -1342,8 +1371,19 @@ namespace SMSTileStudio.Controls
             }
             else if (radio == rbTilemapTileType)
             {
+                if (nudTileType.Value > 7)
+                {
+                    nudTileType.Value = 0;
+                }
+                nudTileType.Maximum = 7;
                 pnlTilemapEdit.EditMode = TileEditType.Bits;
                 _editType = TileEditType.Bits;
+            }
+            else if (radio == rbTilemapOverride)
+            {
+                nudTileType.Maximum = 511;
+                pnlTilemapEdit.EditMode = TileEditType.TileOverride;
+                _editType = TileEditType.TileOverride;
             }
             else if (radio == rbTilemapShowIds)
             {
@@ -1353,6 +1393,7 @@ namespace SMSTileStudio.Controls
             {
                 pnlTilemapEdit.ShowIndexes = rbTilemapShowIndexes.Checked;
             }
+            // Tileset tools ///////////////////////////////////////////////////////////////////////////////////////////
             else if (radio == rbTilesetSelect)
             {
                 pnlTilesetEdit.ClearSelection();
@@ -1368,6 +1409,12 @@ namespace SMSTileStudio.Controls
                 pnlTilesetEdit.ClearSelection();
                 pnlTilesetEdit.EditMode = TilesetEditType.Type;
             }
+            else if (radio == rbTilesetPriority)
+            {
+                pnlTilesetEdit.ClearSelection();
+                pnlTilesetEdit.EditMode = TilesetEditType.Priority;
+            }
+            // Metatiles ///////////////////////////////////////////////////////////////////////////////////////////////
             else if (radio == rbMetaTileIds)
             {
                 pnlMetaTilesEdit.EditMode = TileEditType.TileID;
@@ -1621,6 +1668,12 @@ namespace SMSTileStudio.Controls
             if (rbTilesetType.Checked && _tilemap.Tileset != null && pnlTilesetEdit.TileID > -1)
             {
                 _tilemap.SetTileType(pnlTilesetEdit.TileID, (byte)nudTileType.Value);
+                UpdateTilemap();
+                UpdateImages();
+            } 
+            else if (rbTilesetPriority.Checked && _tilemap.Tileset != null && pnlTilesetEdit.TileID > -1)
+            {
+                _tilemap.SetTilePriority(pnlTilesetEdit.TileID, pnlTilesetEdit.PriorityValue);
                 UpdateTilemap();
                 UpdateImages();
             }
@@ -2213,7 +2266,7 @@ namespace SMSTileStudio.Controls
             txtName.Text = _tilemap == null ? string.Empty : _tilemap.Name;
             nudOffset.Value = _tilemap == null ? 0 : _tilemap.Offset;
             nudTilesetExportStart.Value = 0;
-            nudTilesetExportEnd.Maximum = _tilemap == null || _tilemap.Tileset == null ? 448 : _tilemap.Tileset.TileCount;
+            nudTilesetExportEnd.Maximum = _tilemap == null || _tilemap.Tileset == null ? 511 : _tilemap.Tileset.TileCount;
             nudTilesetExportEnd.Value = nudTilesetExportEnd.Maximum;
             nudTilesetExportStart.Maximum = nudTilesetExportEnd.Maximum;
             nudColumns.Value = _tilemap == null ? 1 : _tilemap.Columns;

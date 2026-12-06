@@ -198,6 +198,41 @@ namespace SMSTileStudio.Controls
         }
 
         /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="bg"></param>
+        /// <param name="pixelTile"></param>
+        /// <returns></returns>
+        private int GetColorCount(bool bg, PixelTile pixelTile)
+        {
+            int count = 0;
+            foreach (int pixel in pixelTile.Pixels)
+            {
+                var color = Color.FromArgb(pixel);
+                if (bg && _bgImport.Contains(color))
+                    count++;
+                else if (!bg && _sprImport.Contains(Color.FromArgb(pixel)))
+                    count++;
+            }
+            return count;
+        }
+
+        /// <summary>
+        /// Set palette index
+        /// </summary>
+        /// <param name="useBackgroundPalette"></param>
+        public void AutoPalette()
+        {
+            foreach (PixelTile pixelTile in _original)
+            {
+                int bgCount = GetColorCount(true, pixelTile);
+                int sprCount = GetColorCount(false, pixelTile);
+                pixelTile.UseBGPalette = bgCount >= sprCount;
+            }
+            UpdateTiles();
+        }
+
+        /// <summary>
         /// Internal update
         /// </summary>
         private void UpdateTiles()

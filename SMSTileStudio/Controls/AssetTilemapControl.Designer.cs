@@ -53,19 +53,21 @@
             this.pnlTilemapEdit = new SMSTileStudio.Controls.TilemapControl();
             this.mnuSelectOptions = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.mnuCreateBrush = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuCreateOverrides = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuClearSelection = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuClearBrush = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuSeparator4 = new System.Windows.Forms.ToolStripSeparator();
             this.mnuSetSelectionTileId = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuMirrorX = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuMirrorY = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuFlipX = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuFlipY = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuSetSelectionPriority = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuUnsetSelectionPriority = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuSetSelectionPalette = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuUnsetSelectionPalette = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuSetTileType = new System.Windows.Forms.ToolStripMenuItem();
-            this.mnuMirrorX = new System.Windows.Forms.ToolStripMenuItem();
-            this.mnuMirrorY = new System.Windows.Forms.ToolStripMenuItem();
-            this.mnuFlipX = new System.Windows.Forms.ToolStripMenuItem();
-            this.mnuFlipY = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuClearOverrides = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripMenuItem1 = new System.Windows.Forms.ToolStripSeparator();
             this.mnuTilemapFromSelection = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuSelectionToTilemap = new System.Windows.Forms.ToolStripMenuItem();
@@ -95,6 +97,7 @@
             this.rbTilemapPriority = new System.Windows.Forms.RadioButton();
             this.rbTilemapPalette = new System.Windows.Forms.RadioButton();
             this.rbTilemapTileType = new System.Windows.Forms.RadioButton();
+            this.rbTilemapOverride = new System.Windows.Forms.RadioButton();
             this.chkTilemapGrid = new System.Windows.Forms.CheckBox();
             this.chkTilemapAreaGrid = new System.Windows.Forms.CheckBox();
             this.chkTilemapInvertGrids = new System.Windows.Forms.CheckBox();
@@ -319,6 +322,7 @@
             this.mnuTileGridExportDecimal = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuTileGridExportHex = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuTileGridExportAssembly = new System.Windows.Forms.ToolStripMenuItem();
+            this.rbTilesetPriority = new System.Windows.Forms.RadioButton();
             this.tpnlMain.SuspendLayout();
             this.grpImageList.SuspendLayout();
             this.tpnlTilemaps.SuspendLayout();
@@ -499,7 +503,7 @@
             this.nudTilesetExportEnd.Location = new System.Drawing.Point(100, 44);
             this.nudTilesetExportEnd.Margin = new System.Windows.Forms.Padding(2);
             this.nudTilesetExportEnd.Maximum = new decimal(new int[] {
-            447,
+            511,
             0,
             0,
             0});
@@ -602,7 +606,7 @@
             this.lblTileType.Name = "lblTileType";
             this.lblTileType.Size = new System.Drawing.Size(94, 20);
             this.lblTileType.TabIndex = 30;
-            this.lblTileType.Text = "Tile Type Value:";
+            this.lblTileType.Text = "Tile Value:";
             this.lblTileType.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // btnTilemapImport
@@ -741,19 +745,21 @@
             // 
             this.mnuSelectOptions.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.mnuCreateBrush,
+            this.mnuCreateOverrides,
             this.mnuClearSelection,
             this.mnuClearBrush,
             this.mnuSeparator4,
             this.mnuSetSelectionTileId,
+            this.mnuMirrorX,
+            this.mnuMirrorY,
+            this.mnuFlipX,
+            this.mnuFlipY,
             this.mnuSetSelectionPriority,
             this.mnuUnsetSelectionPriority,
             this.mnuSetSelectionPalette,
             this.mnuUnsetSelectionPalette,
             this.mnuSetTileType,
-            this.mnuMirrorX,
-            this.mnuMirrorY,
-            this.mnuFlipX,
-            this.mnuFlipY,
+            this.mnuClearOverrides,
             this.toolStripMenuItem1,
             this.mnuTilemapFromSelection,
             this.mnuSelectionToTilemap,
@@ -762,134 +768,148 @@
             this.mnuExportSelectedIds,
             this.mnuExportSelectedIndexes});
             this.mnuSelectOptions.Name = "mnuSelectOptions";
-            this.mnuSelectOptions.Size = new System.Drawing.Size(200, 418);
+            this.mnuSelectOptions.Size = new System.Drawing.Size(207, 462);
             // 
             // mnuCreateBrush
             // 
             this.mnuCreateBrush.Name = "mnuCreateBrush";
-            this.mnuCreateBrush.Size = new System.Drawing.Size(199, 22);
+            this.mnuCreateBrush.Size = new System.Drawing.Size(206, 22);
             this.mnuCreateBrush.Text = "Brush From Selection";
             this.mnuCreateBrush.Click += new System.EventHandler(this.mnuTilemap_Click);
+            // 
+            // mnuCreateOverrides
+            // 
+            this.mnuCreateOverrides.Name = "mnuCreateOverrides";
+            this.mnuCreateOverrides.Size = new System.Drawing.Size(206, 22);
+            this.mnuCreateOverrides.Text = "Overrides From Selection";
+            this.mnuCreateOverrides.Click += new System.EventHandler(this.mnuTilemap_Click);
             // 
             // mnuClearSelection
             // 
             this.mnuClearSelection.Name = "mnuClearSelection";
-            this.mnuClearSelection.Size = new System.Drawing.Size(199, 22);
+            this.mnuClearSelection.Size = new System.Drawing.Size(206, 22);
             this.mnuClearSelection.Text = "Clear Selection";
             this.mnuClearSelection.Click += new System.EventHandler(this.mnuTilemap_Click);
             // 
             // mnuClearBrush
             // 
             this.mnuClearBrush.Name = "mnuClearBrush";
-            this.mnuClearBrush.Size = new System.Drawing.Size(199, 22);
+            this.mnuClearBrush.Size = new System.Drawing.Size(206, 22);
             this.mnuClearBrush.Text = "Clear Brush";
             this.mnuClearBrush.Click += new System.EventHandler(this.mnuTilemap_Click);
             // 
             // mnuSeparator4
             // 
             this.mnuSeparator4.Name = "mnuSeparator4";
-            this.mnuSeparator4.Size = new System.Drawing.Size(196, 6);
+            this.mnuSeparator4.Size = new System.Drawing.Size(203, 6);
             // 
             // mnuSetSelectionTileId
             // 
             this.mnuSetSelectionTileId.Name = "mnuSetSelectionTileId";
-            this.mnuSetSelectionTileId.Size = new System.Drawing.Size(199, 22);
+            this.mnuSetSelectionTileId.Size = new System.Drawing.Size(206, 22);
             this.mnuSetSelectionTileId.Text = "Set Tile Id";
             this.mnuSetSelectionTileId.Click += new System.EventHandler(this.mnuTilemap_Click);
-            // 
-            // mnuSetSelectionPriority
-            // 
-            this.mnuSetSelectionPriority.Name = "mnuSetSelectionPriority";
-            this.mnuSetSelectionPriority.Size = new System.Drawing.Size(199, 22);
-            this.mnuSetSelectionPriority.Text = "Set Priority";
-            this.mnuSetSelectionPriority.Click += new System.EventHandler(this.mnuTilemap_Click);
-            // 
-            // mnuUnsetSelectionPriority
-            // 
-            this.mnuUnsetSelectionPriority.Name = "mnuUnsetSelectionPriority";
-            this.mnuUnsetSelectionPriority.Size = new System.Drawing.Size(199, 22);
-            this.mnuUnsetSelectionPriority.Text = "Unset Priority";
-            this.mnuUnsetSelectionPriority.Click += new System.EventHandler(this.mnuTilemap_Click);
-            // 
-            // mnuSetSelectionPalette
-            // 
-            this.mnuSetSelectionPalette.Name = "mnuSetSelectionPalette";
-            this.mnuSetSelectionPalette.Size = new System.Drawing.Size(199, 22);
-            this.mnuSetSelectionPalette.Text = "Set BG Palette";
-            this.mnuSetSelectionPalette.Click += new System.EventHandler(this.mnuTilemap_Click);
-            // 
-            // mnuUnsetSelectionPalette
-            // 
-            this.mnuUnsetSelectionPalette.Name = "mnuUnsetSelectionPalette";
-            this.mnuUnsetSelectionPalette.Size = new System.Drawing.Size(199, 22);
-            this.mnuUnsetSelectionPalette.Text = "Set SPR Palette";
-            this.mnuUnsetSelectionPalette.Click += new System.EventHandler(this.mnuTilemap_Click);
-            // 
-            // mnuSetTileType
-            // 
-            this.mnuSetTileType.Name = "mnuSetTileType";
-            this.mnuSetTileType.Size = new System.Drawing.Size(199, 22);
-            this.mnuSetTileType.Text = "Set Tile Type";
-            this.mnuSetTileType.Click += new System.EventHandler(this.mnuTilemap_Click);
             // 
             // mnuMirrorX
             // 
             this.mnuMirrorX.Name = "mnuMirrorX";
-            this.mnuMirrorX.Size = new System.Drawing.Size(199, 22);
+            this.mnuMirrorX.Size = new System.Drawing.Size(206, 22);
             this.mnuMirrorX.Text = "Mirror Horizontal";
             this.mnuMirrorX.Click += new System.EventHandler(this.mnuTilemap_Click);
             // 
             // mnuMirrorY
             // 
             this.mnuMirrorY.Name = "mnuMirrorY";
-            this.mnuMirrorY.Size = new System.Drawing.Size(199, 22);
+            this.mnuMirrorY.Size = new System.Drawing.Size(206, 22);
             this.mnuMirrorY.Text = "Mirror Vertical";
             this.mnuMirrorY.Click += new System.EventHandler(this.mnuTilemap_Click);
             // 
             // mnuFlipX
             // 
             this.mnuFlipX.Name = "mnuFlipX";
-            this.mnuFlipX.Size = new System.Drawing.Size(199, 22);
+            this.mnuFlipX.Size = new System.Drawing.Size(206, 22);
             this.mnuFlipX.Text = "Flip Horizontal";
             this.mnuFlipX.Click += new System.EventHandler(this.mnuTilemap_Click);
             // 
             // mnuFlipY
             // 
             this.mnuFlipY.Name = "mnuFlipY";
-            this.mnuFlipY.Size = new System.Drawing.Size(199, 22);
+            this.mnuFlipY.Size = new System.Drawing.Size(206, 22);
             this.mnuFlipY.Text = "Flip Vertical";
             this.mnuFlipY.Click += new System.EventHandler(this.mnuTilemap_Click);
+            // 
+            // mnuSetSelectionPriority
+            // 
+            this.mnuSetSelectionPriority.Name = "mnuSetSelectionPriority";
+            this.mnuSetSelectionPriority.Size = new System.Drawing.Size(206, 22);
+            this.mnuSetSelectionPriority.Text = "Set Priority";
+            this.mnuSetSelectionPriority.Click += new System.EventHandler(this.mnuTilemap_Click);
+            // 
+            // mnuUnsetSelectionPriority
+            // 
+            this.mnuUnsetSelectionPriority.Name = "mnuUnsetSelectionPriority";
+            this.mnuUnsetSelectionPriority.Size = new System.Drawing.Size(206, 22);
+            this.mnuUnsetSelectionPriority.Text = "Unset Priority";
+            this.mnuUnsetSelectionPriority.Click += new System.EventHandler(this.mnuTilemap_Click);
+            // 
+            // mnuSetSelectionPalette
+            // 
+            this.mnuSetSelectionPalette.Name = "mnuSetSelectionPalette";
+            this.mnuSetSelectionPalette.Size = new System.Drawing.Size(206, 22);
+            this.mnuSetSelectionPalette.Text = "Set BG Palette";
+            this.mnuSetSelectionPalette.Click += new System.EventHandler(this.mnuTilemap_Click);
+            // 
+            // mnuUnsetSelectionPalette
+            // 
+            this.mnuUnsetSelectionPalette.Name = "mnuUnsetSelectionPalette";
+            this.mnuUnsetSelectionPalette.Size = new System.Drawing.Size(206, 22);
+            this.mnuUnsetSelectionPalette.Text = "Set SPR Palette";
+            this.mnuUnsetSelectionPalette.Click += new System.EventHandler(this.mnuTilemap_Click);
+            // 
+            // mnuSetTileType
+            // 
+            this.mnuSetTileType.Name = "mnuSetTileType";
+            this.mnuSetTileType.Size = new System.Drawing.Size(206, 22);
+            this.mnuSetTileType.Text = "Set Tile Type";
+            this.mnuSetTileType.Click += new System.EventHandler(this.mnuTilemap_Click);
+            // 
+            // mnuClearOverrides
+            // 
+            this.mnuClearOverrides.Name = "mnuClearOverrides";
+            this.mnuClearOverrides.Size = new System.Drawing.Size(206, 22);
+            this.mnuClearOverrides.Text = "Clear Tile Overrides";
+            this.mnuClearOverrides.Click += new System.EventHandler(this.mnuTilemap_Click);
             // 
             // toolStripMenuItem1
             // 
             this.toolStripMenuItem1.Name = "toolStripMenuItem1";
-            this.toolStripMenuItem1.Size = new System.Drawing.Size(196, 6);
+            this.toolStripMenuItem1.Size = new System.Drawing.Size(203, 6);
             // 
             // mnuTilemapFromSelection
             // 
             this.mnuTilemapFromSelection.Name = "mnuTilemapFromSelection";
-            this.mnuTilemapFromSelection.Size = new System.Drawing.Size(199, 22);
+            this.mnuTilemapFromSelection.Size = new System.Drawing.Size(206, 22);
             this.mnuTilemapFromSelection.Text = "Tilemap From Selection";
             this.mnuTilemapFromSelection.Click += new System.EventHandler(this.mnuTilemap_Click);
             // 
             // mnuSelectionToTilemap
             // 
             this.mnuSelectionToTilemap.Name = "mnuSelectionToTilemap";
-            this.mnuSelectionToTilemap.Size = new System.Drawing.Size(199, 22);
+            this.mnuSelectionToTilemap.Size = new System.Drawing.Size(206, 22);
             this.mnuSelectionToTilemap.Text = "Selection To Tilemap";
             this.mnuSelectionToTilemap.Click += new System.EventHandler(this.mnuTilemap_Click);
             // 
             // mnuCropTilemap
             // 
             this.mnuCropTilemap.Name = "mnuCropTilemap";
-            this.mnuCropTilemap.Size = new System.Drawing.Size(199, 22);
+            this.mnuCropTilemap.Size = new System.Drawing.Size(206, 22);
             this.mnuCropTilemap.Text = "Crop Tilemap";
             this.mnuCropTilemap.Click += new System.EventHandler(this.mnuTilemap_Click);
             // 
             // toolStripMenuItem5
             // 
             this.toolStripMenuItem5.Name = "toolStripMenuItem5";
-            this.toolStripMenuItem5.Size = new System.Drawing.Size(196, 6);
+            this.toolStripMenuItem5.Size = new System.Drawing.Size(203, 6);
             // 
             // mnuExportSelectedIds
             // 
@@ -901,7 +921,7 @@
             this.mnuExportSelectionDecimalToClipboard,
             this.mnuExportSelectionDecimalReversedToClipboard});
             this.mnuExportSelectedIds.Name = "mnuExportSelectedIds";
-            this.mnuExportSelectedIds.Size = new System.Drawing.Size(199, 22);
+            this.mnuExportSelectedIds.Size = new System.Drawing.Size(206, 22);
             this.mnuExportSelectedIds.Text = "Export Selected Ids";
             // 
             // mnuExportSelectionToImage
@@ -953,7 +973,7 @@
             this.mnuExportSelectedIndexesToDecimal,
             this.mnuExportSelectedIndexesToDecimalReversed});
             this.mnuExportSelectedIndexes.Name = "mnuExportSelectedIndexes";
-            this.mnuExportSelectedIndexes.Size = new System.Drawing.Size(199, 22);
+            this.mnuExportSelectedIndexes.Size = new System.Drawing.Size(206, 22);
             this.mnuExportSelectedIndexes.Text = "Export Selected Indexes";
             // 
             // mnuExportAreaToBinary
@@ -1044,6 +1064,7 @@
             this.pnlTilemapToolbar.Controls.Add(this.rbTilemapPriority);
             this.pnlTilemapToolbar.Controls.Add(this.rbTilemapPalette);
             this.pnlTilemapToolbar.Controls.Add(this.rbTilemapTileType);
+            this.pnlTilemapToolbar.Controls.Add(this.rbTilemapOverride);
             this.pnlTilemapToolbar.Controls.Add(this.chkTilemapGrid);
             this.pnlTilemapToolbar.Controls.Add(this.chkTilemapAreaGrid);
             this.pnlTilemapToolbar.Controls.Add(this.chkTilemapInvertGrids);
@@ -1148,12 +1169,25 @@
             this.rbTilemapTileType.UseVisualStyleBackColor = true;
             this.rbTilemapTileType.CheckedChanged += new System.EventHandler(this.rbTilemap_CheckedChanged);
             // 
+            // rbTilemapOverride
+            // 
+            this.rbTilemapOverride.AutoSize = true;
+            this.rbTilemapOverride.Location = new System.Drawing.Point(116, 26);
+            this.rbTilemapOverride.Margin = new System.Windows.Forms.Padding(3, 3, 0, 3);
+            this.rbTilemapOverride.Name = "rbTilemapOverride";
+            this.rbTilemapOverride.Size = new System.Drawing.Size(69, 17);
+            this.rbTilemapOverride.TabIndex = 35;
+            this.rbTilemapOverride.Text = "Override";
+            this.tipMain.SetToolTip(this.rbTilemapOverride, "Brush (B)");
+            this.rbTilemapOverride.UseVisualStyleBackColor = true;
+            this.rbTilemapOverride.CheckedChanged += new System.EventHandler(this.rbTilemap_CheckedChanged);
+            // 
             // chkTilemapGrid
             // 
             this.chkTilemapGrid.AutoSize = true;
             this.chkTilemapGrid.Checked = true;
             this.chkTilemapGrid.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkTilemapGrid.Location = new System.Drawing.Point(116, 27);
+            this.chkTilemapGrid.Location = new System.Drawing.Point(188, 27);
             this.chkTilemapGrid.Margin = new System.Windows.Forms.Padding(3, 4, 3, 3);
             this.chkTilemapGrid.Name = "chkTilemapGrid";
             this.chkTilemapGrid.Size = new System.Drawing.Size(48, 17);
@@ -1166,7 +1200,7 @@
             // chkTilemapAreaGrid
             // 
             this.chkTilemapAreaGrid.AutoSize = true;
-            this.chkTilemapAreaGrid.Location = new System.Drawing.Point(170, 26);
+            this.chkTilemapAreaGrid.Location = new System.Drawing.Point(242, 26);
             this.chkTilemapAreaGrid.Name = "chkTilemapAreaGrid";
             this.chkTilemapAreaGrid.Size = new System.Drawing.Size(74, 17);
             this.chkTilemapAreaGrid.TabIndex = 32;
@@ -1178,7 +1212,7 @@
             // chkTilemapInvertGrids
             // 
             this.chkTilemapInvertGrids.AutoSize = true;
-            this.chkTilemapInvertGrids.Location = new System.Drawing.Point(250, 26);
+            this.chkTilemapInvertGrids.Location = new System.Drawing.Point(3, 50);
             this.chkTilemapInvertGrids.Name = "chkTilemapInvertGrids";
             this.chkTilemapInvertGrids.Size = new System.Drawing.Size(85, 17);
             this.chkTilemapInvertGrids.TabIndex = 33;
@@ -1190,7 +1224,7 @@
             // chkTilemapShowTileAs
             // 
             this.chkTilemapShowTileAs.AutoSize = true;
-            this.chkTilemapShowTileAs.Location = new System.Drawing.Point(3, 51);
+            this.chkTilemapShowTileAs.Location = new System.Drawing.Point(94, 51);
             this.chkTilemapShowTileAs.Margin = new System.Windows.Forms.Padding(3, 4, 3, 3);
             this.chkTilemapShowTileAs.Name = "chkTilemapShowTileAs";
             this.chkTilemapShowTileAs.Size = new System.Drawing.Size(78, 17);
@@ -1204,7 +1238,7 @@
             // 
             this.panel8.Controls.Add(this.rbTilemapShowIndexes);
             this.panel8.Controls.Add(this.rbTilemapShowIds);
-            this.panel8.Location = new System.Drawing.Point(84, 47);
+            this.panel8.Location = new System.Drawing.Point(175, 47);
             this.panel8.Margin = new System.Windows.Forms.Padding(0);
             this.panel8.Name = "panel8";
             this.panel8.Size = new System.Drawing.Size(104, 24);
@@ -2244,7 +2278,7 @@
             // pnlTilesetEdit
             // 
             this.pnlTilesetEdit.AutoScroll = true;
-            this.pnlTilesetEdit.AutoScrollMinSize = new System.Drawing.Size(356, 423);
+            this.pnlTilesetEdit.AutoScrollMinSize = new System.Drawing.Size(356, 399);
             this.pnlTilesetEdit.Canvas = new System.Drawing.Size(8, 8);
             this.pnlTilesetEdit.Centered = true;
             this.pnlTilesetEdit.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -2257,10 +2291,10 @@
             this.pnlTilesetEdit.ImageScale = 1;
             this.pnlTilesetEdit.Indexed = false;
             this.pnlTilesetEdit.InvertGridColor = false;
-            this.pnlTilesetEdit.Location = new System.Drawing.Point(0, 24);
+            this.pnlTilesetEdit.Location = new System.Drawing.Point(0, 48);
             this.pnlTilesetEdit.MinimumScale = 1;
             this.pnlTilesetEdit.Name = "pnlTilesetEdit";
-            this.pnlTilesetEdit.Size = new System.Drawing.Size(356, 423);
+            this.pnlTilesetEdit.Size = new System.Drawing.Size(356, 399);
             this.pnlTilesetEdit.SnapSize = new System.Drawing.Size(8, 8);
             this.pnlTilesetEdit.TabIndex = 1;
             this.pnlTilesetEdit.TileID = -1;
@@ -2274,15 +2308,17 @@
             // 
             // flpnlTilesetTools
             // 
+            this.flpnlTilesetTools.AutoSize = true;
             this.flpnlTilesetTools.Controls.Add(this.rbTilesetSelect);
             this.flpnlTilesetTools.Controls.Add(this.rbTilesetSwap);
             this.flpnlTilesetTools.Controls.Add(this.rbTilesetType);
+            this.flpnlTilesetTools.Controls.Add(this.rbTilesetPriority);
             this.flpnlTilesetTools.Controls.Add(this.chkTilesetGrid);
             this.flpnlTilesetTools.Controls.Add(this.chkTilesetShowTileIds);
             this.flpnlTilesetTools.Dock = System.Windows.Forms.DockStyle.Top;
             this.flpnlTilesetTools.Location = new System.Drawing.Point(0, 0);
             this.flpnlTilesetTools.Name = "flpnlTilesetTools";
-            this.flpnlTilesetTools.Size = new System.Drawing.Size(356, 24);
+            this.flpnlTilesetTools.Size = new System.Drawing.Size(356, 48);
             this.flpnlTilesetTools.TabIndex = 0;
             // 
             // rbTilesetSelect
@@ -2328,7 +2364,7 @@
             this.chkTilesetGrid.AutoSize = true;
             this.chkTilesetGrid.Checked = true;
             this.chkTilesetGrid.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkTilesetGrid.Location = new System.Drawing.Point(173, 4);
+            this.chkTilesetGrid.Location = new System.Drawing.Point(237, 4);
             this.chkTilesetGrid.Margin = new System.Windows.Forms.Padding(3, 4, 3, 3);
             this.chkTilesetGrid.Name = "chkTilesetGrid";
             this.chkTilesetGrid.Size = new System.Drawing.Size(48, 17);
@@ -2341,7 +2377,7 @@
             // chkTilesetShowTileIds
             // 
             this.chkTilesetShowTileIds.AutoSize = true;
-            this.chkTilesetShowTileIds.Location = new System.Drawing.Point(227, 4);
+            this.chkTilesetShowTileIds.Location = new System.Drawing.Point(3, 28);
             this.chkTilesetShowTileIds.Margin = new System.Windows.Forms.Padding(3, 4, 3, 3);
             this.chkTilesetShowTileIds.Name = "chkTilesetShowTileIds";
             this.chkTilesetShowTileIds.Size = new System.Drawing.Size(93, 17);
@@ -3341,19 +3377,19 @@
             this.mnuExportTileset,
             this.mnuExportTilemap});
             this.mnuExport.Name = "mnuExport";
-            this.mnuExport.Size = new System.Drawing.Size(181, 142);
+            this.mnuExport.Size = new System.Drawing.Size(170, 120);
             // 
             // mnuExportAll
             // 
             this.mnuExportAll.Name = "mnuExportAll";
-            this.mnuExportAll.Size = new System.Drawing.Size(180, 22);
+            this.mnuExportAll.Size = new System.Drawing.Size(169, 22);
             this.mnuExportAll.Text = "Export All";
             this.mnuExportAll.Click += new System.EventHandler(this.mnuTilemap_Click);
             // 
             // toolStripMenuItem2
             // 
             this.toolStripMenuItem2.Name = "toolStripMenuItem2";
-            this.toolStripMenuItem2.Size = new System.Drawing.Size(177, 6);
+            this.toolStripMenuItem2.Size = new System.Drawing.Size(166, 6);
             // 
             // mnuExportPalette
             // 
@@ -3364,7 +3400,7 @@
             this.mnuBGPaletteExportAssembly,
             this.mnuBGPaletteExportDecimal});
             this.mnuExportPalette.Name = "mnuExportPalette";
-            this.mnuExportPalette.Size = new System.Drawing.Size(180, 22);
+            this.mnuExportPalette.Size = new System.Drawing.Size(169, 22);
             this.mnuExportPalette.Text = "Export BG Palette";
             // 
             // mnuBGPaletteExportImage
@@ -3411,7 +3447,7 @@
             this.mnuSPRPaletteExportAssembly,
             this.mnuSPRPaletteExportDecimal});
             this.exportSPRPaletteToolStripMenuItem.Name = "exportSPRPaletteToolStripMenuItem";
-            this.exportSPRPaletteToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.exportSPRPaletteToolStripMenuItem.Size = new System.Drawing.Size(169, 22);
             this.exportSPRPaletteToolStripMenuItem.Text = "Export SPR Palette";
             // 
             // mnuSPRPaletteExportImage
@@ -3463,7 +3499,7 @@
             this.mnuTilesetExportAssembly,
             this.mnuTilesetExportDecimal});
             this.mnuExportTileset.Name = "mnuExportTileset";
-            this.mnuExportTileset.Size = new System.Drawing.Size(180, 22);
+            this.mnuExportTileset.Size = new System.Drawing.Size(169, 22);
             this.mnuExportTileset.Text = "Export Tileset";
             // 
             // mnuTilesetBypassCompression
@@ -3551,7 +3587,7 @@
             this.mnuTilemapExportAssembly,
             this.mnuTilemapExportDecimal});
             this.mnuExportTilemap.Name = "mnuExportTilemap";
-            this.mnuExportTilemap.Size = new System.Drawing.Size(180, 22);
+            this.mnuExportTilemap.Size = new System.Drawing.Size(169, 22);
             this.mnuExportTilemap.Text = "Export Tilemap";
             // 
             // mnuTilemapBypassCompression
@@ -3875,6 +3911,18 @@
             this.mnuTileGridExportAssembly.Text = "Export as Assembly (Clipboard)";
             this.mnuTileGridExportAssembly.Click += new System.EventHandler(this.mnuTilemap_Click);
             // 
+            // rbTilesetPriority
+            // 
+            this.rbTilesetPriority.AutoSize = true;
+            this.rbTilesetPriority.Location = new System.Drawing.Point(173, 3);
+            this.rbTilesetPriority.Margin = new System.Windows.Forms.Padding(3, 3, 0, 3);
+            this.rbTilesetPriority.Name = "rbTilesetPriority";
+            this.rbTilesetPriority.Size = new System.Drawing.Size(61, 17);
+            this.rbTilesetPriority.TabIndex = 29;
+            this.rbTilesetPriority.Text = "Priority";
+            this.rbTilesetPriority.UseVisualStyleBackColor = true;
+            this.rbTilesetPriority.Click += new System.EventHandler(this.rbTilemap_CheckedChanged);
+            // 
             // AssetTilemapControl
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -3933,6 +3981,7 @@
             this.tabTileset.ResumeLayout(false);
             this.tpnlTileset.ResumeLayout(false);
             this.pnlTileset.ResumeLayout(false);
+            this.pnlTileset.PerformLayout();
             this.flpnlTilesetTools.ResumeLayout(false);
             this.flpnlTilesetTools.PerformLayout();
             this.tabTiles.ResumeLayout(false);
@@ -4257,5 +4306,9 @@
         private System.Windows.Forms.ToolStripMenuItem mnuSPRPaletteExportHex;
         private System.Windows.Forms.ToolStripMenuItem mnuSPRPaletteExportAssembly;
         private System.Windows.Forms.ToolStripMenuItem mnuSPRPaletteExportDecimal;
+        private System.Windows.Forms.RadioButton rbTilemapOverride;
+        private System.Windows.Forms.ToolStripMenuItem mnuClearOverrides;
+        private System.Windows.Forms.ToolStripMenuItem mnuCreateOverrides;
+        private System.Windows.Forms.RadioButton rbTilesetPriority;
     }
 }

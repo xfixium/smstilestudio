@@ -108,7 +108,9 @@ namespace SMSTileStudio.Data
         [Description("Swap")]
         Swap = 1,
         [Description("Type")]
-        Type = 2
+        Type = 2,
+        [Description("Set Priority")]
+        Priority = 3
     }
 
     /// <summary>
@@ -150,7 +152,9 @@ namespace SMSTileStudio.Data
         [Description("Tile Grid")]
         TileGrid = 11,
         [Description("Tile Value")]
-        TileValue = 12
+        TileValue = 12,
+        [Description("Tile Override")]
+        TileOverride = 13
     }
 
     /// <summary>

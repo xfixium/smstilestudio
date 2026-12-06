@@ -35,6 +35,7 @@ namespace SMSTileStudio.Data
         /// Properties
         /// </summary>
         public int TileID { get; set; }                     // 9 bit tile index max value of 512
+        public Tile TileOverride { get; set; } = null;      // Tile override, if used from another part of VRAM
         public bool UseBGPalette { get; set; } = true;      // If using the background palette or sprite palette
         public bool Priority { get; set; } = false;         // If drawn in front of sprite or behind
         public bool FlipX { get; set; } = false;            // If flipped horizontally
@@ -95,7 +96,8 @@ namespace SMSTileStudio.Data
         /// <returns></returns>
         public byte[] GetTileBytes(int offset = 0)
         {
-            int id = TileID + offset;
+            var tile = TileOverride != null ? TileOverride : this;
+            int id = tile.TileID + (TileOverride != null ? 0 : offset);
             bool[] bits = new bool[16];
             bits[0] = (id & (1 << 0)) != 0;
             bits[1] = (id & (1 << 1)) != 0;
@@ -106,13 +108,13 @@ namespace SMSTileStudio.Data
             bits[6] = (id & (1 << 6)) != 0;
             bits[7] = (id & (1 << 7)) != 0;
             bits[8] = (id & (1 << 8)) != 0;
-            bits[9] = FlipX;
-            bits[10] = FlipY;
-            bits[11] = !UseBGPalette;
-            bits[12] = Priority;
-            bits[13] = (Bits & (1 << 0)) != 0;
-            bits[14] = (Bits & (1 << 1)) != 0;
-            bits[15] = (Bits & (1 << 2)) != 0;
+            bits[9] = tile.FlipX;
+            bits[10] = tile.FlipY;
+            bits[11] = !tile.UseBGPalette;
+            bits[12] = tile.Priority;
+            bits[13] = (tile.Bits & (1 << 0)) != 0;
+            bits[14] = (tile.Bits & (1 << 1)) != 0;
+            bits[15] = (tile.Bits & (1 << 2)) != 0;
             byte[] result = new byte[2];
             BitArray arr = new BitArray(bits);
             arr.CopyTo(result, 0);

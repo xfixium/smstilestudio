@@ -125,7 +125,7 @@ namespace SMSTileStudio.Controls
                 e.Graphics.SmoothingMode = SmoothingMode.None;
                 e.Graphics.FillRectangle(Brushes.White, ClientRectangle);
                 e.Graphics.SmoothingMode = SmoothingMode.Default;
-            }
+            } 
         }
 
         /// <summary>

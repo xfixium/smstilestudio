@@ -210,6 +210,7 @@ namespace SMSTileStudio.Controls
             // Copy selected sprites
             else if (HasData && button == btnSpriteCopy)
             {
+                _spriteClipboard.Clear();
                 _spriteClipboard.AddRange(pnlMetaSpriteEdit.SelectedSprites.DeepClone());
                 return;
             }
@@ -489,21 +490,35 @@ namespace SMSTileStudio.Controls
             else if (HasData && menuItem == mnuMetaSpriteExportDKSMSText)
                 Clipboard.SetText(_metaSprite.GetDKSMSString());
             // Add a frame to the meta sprite
-            else if (HasData && menuItem == mnuAddFrame)
+            else if (HasFrameData && menuItem == mnuAddFrame)
             {
                 // Create new frame, and select it
-                _metaSprite.Frames.Add(new MetaSpriteFrame(_metaSprite.Tilesheet.DeepClone()));
+                _metaSprite.Frames.Insert(_frameIndex + 1, new MetaSpriteFrame(_metaSprite.Tilesheet.DeepClone()));
                 lstSprites.SelectedItems.Clear();
                 pnlMetaSpriteEdit.ClearSelected();
                 App.Project.UpdateAsset(_metaSprite);
-                _frameIndex = _metaSprite.Frames.Count - 1;
+                _frameIndex++;
+                Loading = true;
+                LoadUI();
+                Loading = false;
+                lblCurrentFrameValue.Text = _frameIndex + " / " + (_metaSprite.Frames.Count - 1);
+            }
+            // Duplicate the current frame to the meta sprite
+            else if (HasFrameData && menuItem == mnuDuplicateFrame)
+            {
+                // Clone current frame, add it and select it
+                _metaSprite.Frames.Insert(_frameIndex + 1, _frame.DeepClone());
+                lstSprites.SelectedItems.Clear();
+                pnlMetaSpriteEdit.ClearSelected();
+                App.Project.UpdateAsset(_metaSprite);
+                _frameIndex++;
                 Loading = true;
                 LoadUI();
                 Loading = false;
                 lblCurrentFrameValue.Text = _frameIndex + " / " + (_metaSprite.Frames.Count - 1);
             }
             // Move the selected frame to the left
-            else if (HasData && menuItem == mnuMoveFrameLeft)
+            else if (HasFrameData && menuItem == mnuMoveFrameLeft)
             {
                 // Move current frame left
                 if (!_metaSprite.MoveFrameLeft(_frame))
@@ -517,7 +532,7 @@ namespace SMSTileStudio.Controls
                 lblCurrentFrameValue.Text = _frameIndex + " / " + (_metaSprite.Frames.Count - 1);
             }
             // Move the selected frame to the right
-            else if (HasData && menuItem == mnuMoveFrameRight)
+            else if (HasFrameData && menuItem == mnuMoveFrameRight)
             {
                 // Move current frame right
                 if (!_metaSprite.MoveFrameRight(_frame))
@@ -889,11 +904,11 @@ namespace SMSTileStudio.Controls
         /// </summary>
         private void ExportTileset(string filename)
         {
-            if (!HasData || !HasFrameData)
-                return;
-
             try
             {
+                if (!HasData || !HasFrameData)
+                    return;
+
                 using (SaveFileDialog dialog = new SaveFileDialog())
                 {
                     dialog.Title = "Export Tileset Image: " + _metaSprite.Name;
@@ -925,31 +940,38 @@ namespace SMSTileStudio.Controls
         /// </summary>
         public void ExportData(List<byte[]> data)
         {
-            if (!HasData || data == null)
-                return;
-
-            int index = 0;
-            using (SaveFileDialog dialog = new SaveFileDialog())
+            try
             {
-                dialog.Title = "Export Binary Data: " + _metaSprite.Name;
-                dialog.Filter = "Binary File|*.bin";
-                dialog.FileName = _metaSprite.Name.ToLower().Replace(' ', '_');
-                if (dialog.ShowDialog() != DialogResult.OK)
+                if (!HasData || data == null)
                     return;
 
-                // Iterate through each frame and save meta sprite frame
-                foreach (var frame in data)
+                int index = 0;
+                using (SaveFileDialog dialog = new SaveFileDialog())
                 {
-                    var filename = dialog.FileName.Insert(dialog.FileName.LastIndexOf('.'), "_" + index.ToString("D2"));
-                    using (FileStream fs = new FileStream(filename, FileMode.Create))
+                    dialog.Title = "Export Binary Data: " + _metaSprite.Name;
+                    dialog.Filter = "Binary File|*.bin";
+                    dialog.FileName = _metaSprite.Name.ToLower().Replace(' ', '_');
+                    if (dialog.ShowDialog() != DialogResult.OK)
+                        return;
+
+                    // Iterate through each frame and save meta sprite frame
+                    foreach (var frame in data)
                     {
-                        using (BinaryWriter bw = new BinaryWriter(fs))
+                        var filename = dialog.FileName.Insert(dialog.FileName.LastIndexOf('.'), "_" + index.ToString("D2"));
+                        using (FileStream fs = new FileStream(filename, FileMode.Create))
                         {
-                            bw.Write(frame);
+                            using (BinaryWriter bw = new BinaryWriter(fs))
+                            {
+                                bw.Write(frame);
+                            }
                         }
+                        index++;
                     }
-                    index++;
                 }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.InnerException.Message);
             }
         }
 
@@ -958,24 +980,32 @@ namespace SMSTileStudio.Controls
         /// </summary>
         public void ExportData(byte[] data, string filename)
         {
-            if (!HasData || data == null)
-                return;
-
-            using (SaveFileDialog dialog = new SaveFileDialog())
+            try
             {
-                dialog.Title = "Export Binary Data: " + _metaSprite.Name;
-                dialog.Filter = "Binary File|*.bin";
-                dialog.FileName = filename;
-                if (dialog.ShowDialog() == DialogResult.OK)
+                if (!HasData || data == null)
+                    return;
+
+                using (SaveFileDialog dialog = new SaveFileDialog())
                 {
-                    using (FileStream fs = new FileStream(dialog.FileName, FileMode.Create))
+                    dialog.Title = "Export Binary Data: " + _metaSprite.Name;
+                    dialog.Filter = "Binary File|*.bin";
+                    dialog.FileName = filename;
+                    if (dialog.ShowDialog() == DialogResult.OK)
                     {
-                        using (BinaryWriter bw = new BinaryWriter(fs))
+                        using (FileStream fs = new FileStream(dialog.FileName, FileMode.Create))
                         {
-                            bw.Write(data);
+                            using (BinaryWriter bw = new BinaryWriter(fs))
+                            {
+                                bw.Write(data);
+                            }
                         }
                     }
                 }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.InnerException.Message);
+                return;
             }
         }
 
@@ -1021,6 +1051,7 @@ namespace SMSTileStudio.Controls
             catch (Exception ex)
             {
                 MessageBox.Show(ex.InnerException.Message);
+                return;
             }
 
             if (failed.ToString() != "")

@@ -53,6 +53,7 @@
             this.btnCancel = new System.Windows.Forms.Button();
             this.btnOk = new System.Windows.Forms.Button();
             this.lblTileCount = new System.Windows.Forms.Label();
+            this.btnAutoPalette = new System.Windows.Forms.Button();
             this.tpnlMain.SuspendLayout();
             this.grpOptions.SuspendLayout();
             this.tpnlTilemapOptions.SuspendLayout();
@@ -100,23 +101,25 @@
             // 
             this.tpnlTilemapOptions.ColumnCount = 1;
             this.tpnlTilemapOptions.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tpnlTilemapOptions.Controls.Add(this.btnAutoPalette, 0, 2);
             this.tpnlTilemapOptions.Controls.Add(this.btnSetAllBGPalette, 0, 0);
-            this.tpnlTilemapOptions.Controls.Add(this.pnlSprPalette, 0, 7);
+            this.tpnlTilemapOptions.Controls.Add(this.pnlSprPalette, 0, 8);
             this.tpnlTilemapOptions.Controls.Add(this.btnSetAllSPRPalette, 0, 1);
-            this.tpnlTilemapOptions.Controls.Add(this.pnlBGPalette, 0, 4);
-            this.tpnlTilemapOptions.Controls.Add(this.lblBgPalette, 0, 2);
-            this.tpnlTilemapOptions.Controls.Add(this.cbSPRPalette, 0, 6);
-            this.tpnlTilemapOptions.Controls.Add(this.chkShowIndexes, 0, 12);
-            this.tpnlTilemapOptions.Controls.Add(this.cbFlipOptions, 0, 9);
-            this.tpnlTilemapOptions.Controls.Add(this.chkAllowDuplicates, 0, 11);
-            this.tpnlTilemapOptions.Controls.Add(this.lblFlippingOptions, 0, 8);
-            this.tpnlTilemapOptions.Controls.Add(this.chkIgnoreEmpty, 0, 10);
-            this.tpnlTilemapOptions.Controls.Add(this.lblSprPalette, 0, 5);
-            this.tpnlTilemapOptions.Controls.Add(this.cbBGPalette, 0, 3);
+            this.tpnlTilemapOptions.Controls.Add(this.pnlBGPalette, 0, 5);
+            this.tpnlTilemapOptions.Controls.Add(this.lblBgPalette, 0, 3);
+            this.tpnlTilemapOptions.Controls.Add(this.cbSPRPalette, 0, 7);
+            this.tpnlTilemapOptions.Controls.Add(this.chkShowIndexes, 0, 13);
+            this.tpnlTilemapOptions.Controls.Add(this.cbFlipOptions, 0, 10);
+            this.tpnlTilemapOptions.Controls.Add(this.chkAllowDuplicates, 0, 12);
+            this.tpnlTilemapOptions.Controls.Add(this.lblFlippingOptions, 0, 9);
+            this.tpnlTilemapOptions.Controls.Add(this.chkIgnoreEmpty, 0, 11);
+            this.tpnlTilemapOptions.Controls.Add(this.lblSprPalette, 0, 6);
+            this.tpnlTilemapOptions.Controls.Add(this.cbBGPalette, 0, 4);
             this.tpnlTilemapOptions.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tpnlTilemapOptions.Location = new System.Drawing.Point(8, 23);
             this.tpnlTilemapOptions.Name = "tpnlTilemapOptions";
-            this.tpnlTilemapOptions.RowCount = 14;
+            this.tpnlTilemapOptions.RowCount = 15;
+            this.tpnlTilemapOptions.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
             this.tpnlTilemapOptions.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
             this.tpnlTilemapOptions.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
             this.tpnlTilemapOptions.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 18F));
@@ -131,7 +134,6 @@
             this.tpnlTilemapOptions.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
             this.tpnlTilemapOptions.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
             this.tpnlTilemapOptions.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tpnlTilemapOptions.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
             this.tpnlTilemapOptions.Size = new System.Drawing.Size(169, 533);
             this.tpnlTilemapOptions.TabIndex = 26;
             // 
@@ -149,7 +151,7 @@
             // 
             // pnlSprPalette
             // 
-            this.pnlSprPalette.Location = new System.Drawing.Point(4, 178);
+            this.pnlSprPalette.Location = new System.Drawing.Point(4, 202);
             this.pnlSprPalette.Margin = new System.Windows.Forms.Padding(4, 2, 5, 2);
             this.pnlSprPalette.Name = "pnlSprPalette";
             this.pnlSprPalette.ReadOnly = false;
@@ -170,7 +172,7 @@
             // 
             // pnlBGPalette
             // 
-            this.pnlBGPalette.Location = new System.Drawing.Point(4, 92);
+            this.pnlBGPalette.Location = new System.Drawing.Point(4, 116);
             this.pnlBGPalette.Margin = new System.Windows.Forms.Padding(4, 2, 5, 2);
             this.pnlBGPalette.Name = "pnlBGPalette";
             this.pnlBGPalette.ReadOnly = false;
@@ -181,7 +183,7 @@
             // 
             this.lblBgPalette.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblBgPalette.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblBgPalette.Location = new System.Drawing.Point(2, 50);
+            this.lblBgPalette.Location = new System.Drawing.Point(2, 74);
             this.lblBgPalette.Margin = new System.Windows.Forms.Padding(2);
             this.lblBgPalette.Name = "lblBgPalette";
             this.lblBgPalette.Size = new System.Drawing.Size(165, 14);
@@ -194,7 +196,7 @@
             this.cbSPRPalette.Dock = System.Windows.Forms.DockStyle.Fill;
             this.cbSPRPalette.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbSPRPalette.FormattingEnabled = true;
-            this.cbSPRPalette.Location = new System.Drawing.Point(2, 154);
+            this.cbSPRPalette.Location = new System.Drawing.Point(2, 178);
             this.cbSPRPalette.Margin = new System.Windows.Forms.Padding(2);
             this.cbSPRPalette.Name = "cbSPRPalette";
             this.cbSPRPalette.Size = new System.Drawing.Size(165, 21);
@@ -205,7 +207,7 @@
             // 
             this.chkShowIndexes.AutoSize = true;
             this.chkShowIndexes.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.chkShowIndexes.Location = new System.Drawing.Point(2, 312);
+            this.chkShowIndexes.Location = new System.Drawing.Point(2, 336);
             this.chkShowIndexes.Margin = new System.Windows.Forms.Padding(2);
             this.chkShowIndexes.Name = "chkShowIndexes";
             this.chkShowIndexes.Size = new System.Drawing.Size(165, 20);
@@ -224,7 +226,7 @@
             "Horizontal",
             "Vertical",
             "Both"});
-            this.cbFlipOptions.Location = new System.Drawing.Point(2, 240);
+            this.cbFlipOptions.Location = new System.Drawing.Point(2, 264);
             this.cbFlipOptions.Margin = new System.Windows.Forms.Padding(2);
             this.cbFlipOptions.Name = "cbFlipOptions";
             this.cbFlipOptions.Size = new System.Drawing.Size(165, 21);
@@ -235,7 +237,7 @@
             // 
             this.chkAllowDuplicates.AutoSize = true;
             this.chkAllowDuplicates.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.chkAllowDuplicates.Location = new System.Drawing.Point(2, 288);
+            this.chkAllowDuplicates.Location = new System.Drawing.Point(2, 312);
             this.chkAllowDuplicates.Margin = new System.Windows.Forms.Padding(2);
             this.chkAllowDuplicates.Name = "chkAllowDuplicates";
             this.chkAllowDuplicates.Size = new System.Drawing.Size(165, 20);
@@ -248,7 +250,7 @@
             // 
             this.lblFlippingOptions.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblFlippingOptions.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblFlippingOptions.Location = new System.Drawing.Point(2, 222);
+            this.lblFlippingOptions.Location = new System.Drawing.Point(2, 246);
             this.lblFlippingOptions.Margin = new System.Windows.Forms.Padding(2);
             this.lblFlippingOptions.Name = "lblFlippingOptions";
             this.lblFlippingOptions.Size = new System.Drawing.Size(165, 14);
@@ -259,7 +261,7 @@
             // 
             this.chkIgnoreEmpty.AutoSize = true;
             this.chkIgnoreEmpty.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.chkIgnoreEmpty.Location = new System.Drawing.Point(2, 264);
+            this.chkIgnoreEmpty.Location = new System.Drawing.Point(2, 288);
             this.chkIgnoreEmpty.Margin = new System.Windows.Forms.Padding(2);
             this.chkIgnoreEmpty.Name = "chkIgnoreEmpty";
             this.chkIgnoreEmpty.Size = new System.Drawing.Size(165, 20);
@@ -272,7 +274,7 @@
             // 
             this.lblSprPalette.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblSprPalette.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblSprPalette.Location = new System.Drawing.Point(2, 136);
+            this.lblSprPalette.Location = new System.Drawing.Point(2, 160);
             this.lblSprPalette.Margin = new System.Windows.Forms.Padding(2);
             this.lblSprPalette.Name = "lblSprPalette";
             this.lblSprPalette.Size = new System.Drawing.Size(165, 14);
@@ -285,7 +287,7 @@
             this.cbBGPalette.Dock = System.Windows.Forms.DockStyle.Fill;
             this.cbBGPalette.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbBGPalette.FormattingEnabled = true;
-            this.cbBGPalette.Location = new System.Drawing.Point(2, 68);
+            this.cbBGPalette.Location = new System.Drawing.Point(2, 92);
             this.cbBGPalette.Margin = new System.Windows.Forms.Padding(2);
             this.cbBGPalette.Name = "cbBGPalette";
             this.cbBGPalette.Size = new System.Drawing.Size(165, 21);
@@ -424,6 +426,18 @@
             this.lblTileCount.Text = "Total Tile Count: 0";
             this.lblTileCount.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
+            // btnAutoPalette
+            // 
+            this.btnAutoPalette.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnAutoPalette.Location = new System.Drawing.Point(2, 48);
+            this.btnAutoPalette.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.btnAutoPalette.Name = "btnAutoPalette";
+            this.btnAutoPalette.Size = new System.Drawing.Size(165, 24);
+            this.btnAutoPalette.TabIndex = 26;
+            this.btnAutoPalette.Text = "Auto Palette Tiles";
+            this.btnAutoPalette.UseVisualStyleBackColor = true;
+            this.btnAutoPalette.Click += new System.EventHandler(this.btnTilemap_Click);
+            // 
             // ImportTilemapForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -478,5 +492,6 @@
         private System.Windows.Forms.ComboBox cbBGPalette;
         private System.Windows.Forms.Label lblTileCount;
         private System.Windows.Forms.TableLayoutPanel tpnlTilemapOptions;
+        private System.Windows.Forms.Button btnAutoPalette;
     }
 }

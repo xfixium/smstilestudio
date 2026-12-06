@@ -56,6 +56,7 @@ namespace SMSTileStudio.Controls
         public TilesetEditType EditMode { get; set; } = TilesetEditType.Select;
         public int TileID { get { return _source; } set { _source = value; } }
         public int TypeValue { get; set; }
+        public bool PriorityValue { get; set; }
         public List<byte> Pixels { get { return _pixels; } }
         public List<Color> Palette { set { _palette = value; } }
         public bool UseGrid { get { return _useGrid; } set { _useGrid = value; UpdateBackBuffer(); } }
@@ -92,6 +93,7 @@ namespace SMSTileStudio.Controls
         {
             DrawIndexes(e.Graphics, GetOrigin());
             DrawTypeValue(e.Graphics, GetOrigin());
+            DrawPriorityValue(e.Graphics, GetOrigin());
         }
 
         /// <summary>
@@ -157,6 +159,12 @@ namespace SMSTileStudio.Controls
                     break;
                 case TilesetEditType.Type:
                     _source = tileID;
+                    TileSelectionChanged?.Invoke();
+                    _selection = selection;
+                    break;
+                case TilesetEditType.Priority:
+                    _source = tileID;
+                    PriorityValue = e.Button == MouseButtons.Left;
                     TileSelectionChanged?.Invoke();
                     _selection = selection;
                     break;
@@ -296,6 +304,26 @@ namespace SMSTileStudio.Controls
             RectangleF rect = new RectangleF(point.X, point.Y, (SnapSize.Width + 1) * ImageScale, (SnapSize.Height + 1) * ImageScale);
             BitmapUtility.DrawTextOutline(gfx, TypeValue.ToString(), font, Brushes.Crimson, rect, format);
             gfx.DrawString(TypeValue.ToString(), font, Brushes.White, rect, format);
+        }
+
+        /// <summary>
+        /// Draws priority value
+        /// </summary>
+        private void DrawPriorityValue(Graphics gfx, Point origin)
+        {
+            if (_pixels.Count <= 0 || _selection.IsEmpty || EditMode != TilesetEditType.Priority)
+                return;
+
+            Font font = new Font(Font.Name, 5 + ImageScale, FontStyle.Regular);
+            StringFormat format = new StringFormat();
+            format.LineAlignment = StringAlignment.Center;
+            format.Alignment = StringAlignment.Center;
+            format.FormatFlags = StringFormatFlags.NoWrap | StringFormatFlags.NoClip;
+            Point point = new Point((_selection.X * ImageScale) + (origin.X * ImageScale) + AutoScrollPosition.X, (_selection.Y * ImageScale) + (origin.Y * ImageScale) + AutoScrollPosition.Y);
+            RectangleF rect = new RectangleF(point.X, point.Y, (SnapSize.Width + 1) * ImageScale, (SnapSize.Height + 1) * ImageScale);
+            string priority = PriorityValue ? "1" : "0";
+            BitmapUtility.DrawTextOutline(gfx, priority, font, Brushes.Crimson, rect, format);
+            gfx.DrawString(priority, font, Brushes.White, rect, format);
         }
 
         /// <summary>

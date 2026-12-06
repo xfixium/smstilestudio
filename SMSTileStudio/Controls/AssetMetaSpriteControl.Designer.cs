@@ -149,8 +149,11 @@
             this.mnuUpdateTileset = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuFrameOptions = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.mnuAddFrame = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuDuplicateFrame = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripMenuItem1 = new System.Windows.Forms.ToolStripSeparator();
             this.mnuMoveFrameLeft = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuMoveFrameRight = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripMenuItem2 = new System.Windows.Forms.ToolStripSeparator();
             this.mnuDeleteFrame = new System.Windows.Forms.ToolStripMenuItem();
             this.tipMain = new System.Windows.Forms.ToolTip(this.components);
             this.mnuTilesetOptions = new System.Windows.Forms.ContextMenuStrip(this.components);
@@ -1212,6 +1215,7 @@
             this.pnlMetaSpriteEdit.ShowTransparent = true;
             this.pnlMetaSpriteEdit.Size = new System.Drawing.Size(356, 326);
             this.pnlMetaSpriteEdit.SnapSize = new System.Drawing.Size(8, 8);
+            this.pnlMetaSpriteEdit.SnapToGrid = true;
             this.pnlMetaSpriteEdit.TabIndex = 7;
             this.pnlMetaSpriteEdit.TileID = 0;
             this.pnlMetaSpriteEdit.UseCanvas = false;
@@ -1781,11 +1785,14 @@
             // 
             this.mnuFrameOptions.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.mnuAddFrame,
+            this.mnuDuplicateFrame,
+            this.toolStripMenuItem1,
             this.mnuMoveFrameLeft,
             this.mnuMoveFrameRight,
+            this.toolStripMenuItem2,
             this.mnuDeleteFrame});
             this.mnuFrameOptions.Name = "mnuFrameOptions";
-            this.mnuFrameOptions.Size = new System.Drawing.Size(172, 92);
+            this.mnuFrameOptions.Size = new System.Drawing.Size(172, 126);
             // 
             // mnuAddFrame
             // 
@@ -1793,6 +1800,18 @@
             this.mnuAddFrame.Size = new System.Drawing.Size(171, 22);
             this.mnuAddFrame.Text = "Add New Frame";
             this.mnuAddFrame.Click += new System.EventHandler(this.mnuMetaSprite_Click);
+            // 
+            // mnuDuplicateFrame
+            // 
+            this.mnuDuplicateFrame.Name = "mnuDuplicateFrame";
+            this.mnuDuplicateFrame.Size = new System.Drawing.Size(171, 22);
+            this.mnuDuplicateFrame.Text = "Duplicate Frame";
+            this.mnuDuplicateFrame.Click += new System.EventHandler(this.mnuMetaSprite_Click);
+            // 
+            // toolStripMenuItem1
+            // 
+            this.toolStripMenuItem1.Name = "toolStripMenuItem1";
+            this.toolStripMenuItem1.Size = new System.Drawing.Size(168, 6);
             // 
             // mnuMoveFrameLeft
             // 
@@ -1807,6 +1826,11 @@
             this.mnuMoveFrameRight.Size = new System.Drawing.Size(171, 22);
             this.mnuMoveFrameRight.Text = "Move Frame Right";
             this.mnuMoveFrameRight.Click += new System.EventHandler(this.mnuMetaSprite_Click);
+            // 
+            // toolStripMenuItem2
+            // 
+            this.toolStripMenuItem2.Name = "toolStripMenuItem2";
+            this.toolStripMenuItem2.Size = new System.Drawing.Size(168, 6);
             // 
             // mnuDeleteFrame
             // 
@@ -2062,5 +2086,8 @@
         private System.Windows.Forms.TableLayoutPanel tpnlMetaSprites;
         private System.Windows.Forms.TableLayoutPanel tpnlCurrentFrame;
         private System.Windows.Forms.CheckBox chkMetaSpriteInvertGrids;
+        private System.Windows.Forms.ToolStripMenuItem mnuDuplicateFrame;
+        private System.Windows.Forms.ToolStripSeparator toolStripMenuItem1;
+        private System.Windows.Forms.ToolStripSeparator toolStripMenuItem2;
     }
 }

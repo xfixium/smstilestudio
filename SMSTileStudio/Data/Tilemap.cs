@@ -144,9 +144,12 @@ namespace SMSTileStudio.Data
             }
         }
 
-        // Optimizes the tilemap with only the tiles it is using from the current tileset
-        // Typical use case is creating a lean tileset after calling tilemap from selection
-        // but can be used on any tilemap to weed out possible unused tiles
+        /// <summary>
+        /// Optimizes the tilemap with only the tiles it is using from the current tileset
+        /// Typical use case is creating a lean tileset after calling tilemap from selection
+        /// but can be used on any tilemap to weed out possible unused tiles
+        /// </summary>
+        /// <returns></returns>
         public Tilemap Optimize()
         {
             // New optimized tilemap
@@ -251,6 +254,15 @@ namespace SMSTileStudio.Data
         }
 
         /// <summary>
+        /// Clears tile id overrides, 
+        /// </summary>
+        public void ClearTileOverrides()
+        {
+            foreach (Tile tile in Tiles)
+                tile.TileOverride = null;
+        }
+
+        /// <summary>
         /// Sets the given tile's 0 - 7 bit value
         /// </summary>
         /// <param name="targetID">The tile id to set</param>
@@ -260,6 +272,18 @@ namespace SMSTileStudio.Data
             foreach (Tile tile in Tiles)
                 if (tile.TileID == targetID)
                     tile.Bits = type;
+        }
+
+        /// <summary>
+        /// Sets the given tile's priority
+        /// </summary>
+        /// <param name="targetID">The tile id to set</param>
+        /// <param name="priority">The priority value</param>
+        public void SetTilePriority(int targetID, bool priority)
+        {
+            foreach (Tile tile in Tiles)
+                if (tile.TileID == targetID)
+                    tile.Priority = priority;
         }
 
         /// <summary>
@@ -359,7 +383,8 @@ namespace SMSTileStudio.Data
         /// <returns></returns>
         public byte[] GetTileBytes(Tile tile)
         {
-            int id = tile.TileID + Offset;
+            var temp = tile.TileOverride != null ? tile.TileOverride : tile;
+            int id = temp.TileID + (tile.TileOverride != null ? 0 : Offset);
             bool[] bits = new bool[16];
             bits[0] = (id & (1 << 0)) != 0;
             bits[1] = (id & (1 << 1)) != 0;
@@ -370,13 +395,13 @@ namespace SMSTileStudio.Data
             bits[6] = (id & (1 << 6)) != 0;
             bits[7] = (id & (1 << 7)) != 0;
             bits[8] = (id & (1 << 8)) != 0;
-            bits[9] = tile.FlipX;
-            bits[10] = tile.FlipY;
-            bits[11] = !tile.UseBGPalette;
-            bits[12] = tile.Priority;
-            bits[13] = (tile.Bits & (1 << 0)) != 0;
-            bits[14] = (tile.Bits & (1 << 1)) != 0;
-            bits[15] = (tile.Bits & (1 << 2)) != 0;
+            bits[9] = temp.FlipX;
+            bits[10] = temp.FlipY;
+            bits[11] = !temp.UseBGPalette;
+            bits[12] = temp.Priority;
+            bits[13] = (temp.Bits & (1 << 0)) != 0;
+            bits[14] = (temp.Bits & (1 << 1)) != 0;
+            bits[15] = (temp.Bits & (1 << 2)) != 0;
             byte[] result = new byte[2];
             BitArray arr = new BitArray(bits);
             arr.CopyTo(result, 0);
