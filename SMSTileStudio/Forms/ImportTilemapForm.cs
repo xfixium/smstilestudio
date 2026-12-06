@@ -217,9 +217,9 @@ namespace SMSTileStudio.Forms
 
             _tilemap.BgPaletteID = _bgPalette.ID;
             _tilemap.SprPaletteID = _sprPalette.ID;
+            var compression = _tilemap.Tileset.CompressionType;
             _tilemap.Tileset = new Tileset();
             _tilemap.Tileset.Pixels = BitmapUtility.PixelTilesToSMSTiles(pixelTiles, _bgPalette.Colors, _sprPalette.Colors);
-            var compression = _tilemap.Tileset.CompressionType;
             _tilemap.Tileset.CompressionType = compression;
             // If updating an existing tilemap
             if (_update)

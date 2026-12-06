@@ -31,6 +31,7 @@
             this.tpnlMain = new System.Windows.Forms.TableLayoutPanel();
             this.grpOptions = new System.Windows.Forms.GroupBox();
             this.tpnlTilemapOptions = new System.Windows.Forms.TableLayoutPanel();
+            this.btnAutoPalette = new System.Windows.Forms.Button();
             this.btnSetAllBGPalette = new System.Windows.Forms.Button();
             this.pnlSprPalette = new SMSTileStudio.Controls.PaletteControl();
             this.btnSetAllSPRPalette = new System.Windows.Forms.Button();
@@ -53,7 +54,6 @@
             this.btnCancel = new System.Windows.Forms.Button();
             this.btnOk = new System.Windows.Forms.Button();
             this.lblTileCount = new System.Windows.Forms.Label();
-            this.btnAutoPalette = new System.Windows.Forms.Button();
             this.tpnlMain.SuspendLayout();
             this.grpOptions.SuspendLayout();
             this.tpnlTilemapOptions.SuspendLayout();
@@ -136,6 +136,18 @@
             this.tpnlTilemapOptions.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tpnlTilemapOptions.Size = new System.Drawing.Size(169, 533);
             this.tpnlTilemapOptions.TabIndex = 26;
+            // 
+            // btnAutoPalette
+            // 
+            this.btnAutoPalette.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnAutoPalette.Location = new System.Drawing.Point(2, 48);
+            this.btnAutoPalette.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.btnAutoPalette.Name = "btnAutoPalette";
+            this.btnAutoPalette.Size = new System.Drawing.Size(165, 24);
+            this.btnAutoPalette.TabIndex = 26;
+            this.btnAutoPalette.Text = "Auto Palette Tiles";
+            this.btnAutoPalette.UseVisualStyleBackColor = true;
+            this.btnAutoPalette.Click += new System.EventHandler(this.btnTilemap_Click);
             // 
             // btnSetAllBGPalette
             // 
@@ -425,18 +437,6 @@
             this.lblTileCount.TabIndex = 5;
             this.lblTileCount.Text = "Total Tile Count: 0";
             this.lblTileCount.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // btnAutoPalette
-            // 
-            this.btnAutoPalette.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btnAutoPalette.Location = new System.Drawing.Point(2, 48);
-            this.btnAutoPalette.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.btnAutoPalette.Name = "btnAutoPalette";
-            this.btnAutoPalette.Size = new System.Drawing.Size(165, 24);
-            this.btnAutoPalette.TabIndex = 26;
-            this.btnAutoPalette.Text = "Auto Palette Tiles";
-            this.btnAutoPalette.UseVisualStyleBackColor = true;
-            this.btnAutoPalette.Click += new System.EventHandler(this.btnTilemap_Click);
             // 
             // ImportTilemapForm
             // 
